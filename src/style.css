@@ -1,0 +1,347 @@
+:root {
+    /* --- Paleta Dark (Padrão) --- */
+    --bg-color: #0f1014;
+    --primary: #8e44ad;
+    --secondary: #3498db;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    
+    /* Vidro Dark */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    --glass-shadow: rgba(0, 0, 0, 0.6);
+    --input-bg: rgba(0, 0, 0, 0.25);
+    
+    /* Luz Ambiente */
+    --spotlight-color: rgba(255, 255, 255, 0.07);
+    --bg-gradient-spot: rgba(33, 104, 218, 0.15);
+    --bg-base-gradient: radial-gradient(circle at 50% 50%, #1a1c29 0%, #000 100%);
+
+    --font-family: 'Outfit', sans-serif;
+    --transition-speed: 0.4s;
+
+    --text-color: #17181cdb;
+}
+
+/* --- Paleta Light (Modo Claro) --- */
+[data-theme="light"] {
+    --bg-color: #eef2f5;
+    --primary: #9b59b6;
+    --secondary: #2980b9;
+    --text-main: #2c3e50;
+    --text-muted: #636e72;
+
+    /* Vidro Light (Estilo Gelo/Cristal) */
+    --glass-bg: rgba(255, 255, 255, 0.65); 
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-highlight: rgba(255, 255, 255, 1);
+    --glass-shadow: rgba(163, 177, 198, 0.4); 
+    --input-bg: rgba(255, 255, 255, 0.5);
+
+    /* Luz Ambiente Light */
+    --spotlight-color: rgba(255, 255, 255, 0.8);
+    --bg-gradient-spot: rgba(52, 152, 219, 0.2);
+    --bg-base-gradient: radial-gradient(circle at 50% 50%, #e0e5ec 0%, #ffffff 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+body {
+    background-color: var(--bg-color);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: background-color var(--transition-speed);
+    
+    /* Gradiente de fundo otimizado */
+    /* background-image: 
+        radial-gradient(
+            circle at var(--x, 50%) var(--y, 50%), 
+            var(--bg-gradient-spot) 0%, 
+            transparent 40%
+        ),
+        var(--bg-base-gradient); */
+}
+
+/* --- Botão de Tema --- */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.theme-toggle:hover {
+    background: var(--glass-highlight);
+    transform: scale(1.1) rotate(15deg);
+}
+
+/* --- Elementos de Fundo --- */
+.background-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    will-change: transform; /* Otimização de renderização */
+    transition: transform 0.1s linear; 
+}
+
+.orb-1 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--primary), transparent 70%);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--secondary), transparent 70%);
+    bottom: -10%;
+    right: -5%;
+}
+
+/* --- Container e Cartão --- */
+.container {
+    z-index: 10;
+    perspective: 1000px;
+}
+
+.login-card {
+    background: var(--glass-bg);
+    width: 400px;
+    padding: 45px 40px;
+    border-radius: 24px;
+
+    position: relative; 
+    overflow: hidden;
+    
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 40px 80px -20px var(--glass-shadow);
+    
+    transform-style: preserve-3d;
+    transition: background var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+
+    box-shadow: inset -3px 1rem 3rem 0px rgb(116 116 116 / 55%);
+}
+
+[data-theme="light"] .login-card {
+    box-shadow: inset -3px 1rem 3rem 0px rgba(130, 145, 255, 0);
+    box-shadow: 0 40px 80px -20px var(--glass-shadow);
+}
+
+/* Efeito Spotlight no Card */
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 24px;
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        var(--spotlight-color), 
+        transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+.login-card:hover::before { opacity: 1; }
+
+.card-content { transform: translateZ(40px); }
+
+header { text-align: center; margin-bottom: 35px; }
+
+header h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main); /* Fallback */
+    background: linear-gradient(135deg, var(--text-main) 30%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+header p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* --- Inputs --- */
+.input-group { position: relative; margin-bottom: 24px; }
+
+.input-group input {
+    width: 100%;
+    padding: 16px 45px;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 9px 1px #3498db78;
+    background: var(--glass-bg);
+}
+
+.input-group label {
+    position: absolute;
+    left: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: 0;
+    left: 20px;
+    font-size: 0.75rem;
+    padding: 0 6px;
+    background: var(--text-color); /* cortar a linha */
+    color: var(--secondary);
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Ajuste específico para modo claro nas labels flutuantes */
+[data-theme="light"] .input-group input:focus ~ label,
+[data-theme="light"] .input-group input:not(:placeholder-shown) ~ label {
+    background: linear-gradient(to bottom, transparent 50%, var(--bg-color) 50%);
+}
+
+.input-icon, .toggle-password {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    transition: 0.3s;
+}
+.input-icon { left: 16px; }
+.toggle-password { right: 16px; cursor: pointer; }
+.input-group input:focus ~ .input-icon { color: var(--secondary); }
+
+/* --- Checkbox & Links --- */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    color: var(--text-muted);
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+}
+.checkbox-container input { display: none; }
+
+.checkmark {
+    width: 18px; height: 18px;
+    border: 2px solid var(--text-muted);
+    border-radius: 5px;
+    display: flex; justify-content: center; align-items: center;
+    transition: all 0.3s;
+    background: var(--input-bg);
+}
+
+.checkmark::after {
+    content: '';
+    width: 4px; height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: all 0.2s; 
+    margin-bottom: 2px;
+}
+
+.checkbox-container:hover .checkmark { border-color: var(--secondary); }
+.checkbox-container input:checked ~ .checkmark {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+.checkbox-container input:checked ~ .checkmark::after { transform: rotate(45deg) scale(1); }
+
+.actions a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+.actions a:hover { color: var(--text-main); }
+
+/* --- Botão --- */
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3);
+}
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+}
+
+/* --- Social --- */
+.social-login { margin-top: 35px; text-align: center; }
+.social-login p { color: var(--text-muted); margin-bottom: 20px; }
+
+.social-icons { display: flex; justify-content: center; gap: 16px; }
+.social-btn {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex; justify-content: center; align-items: center;
+}
+.social-btn:hover {
+    background: var(--glass-highlight);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Glass Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body>
+    
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar Tema">
+      <i class="ph ph-moon-stars"></i>
+    </button>
+
+    <div class="background-elements">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+
+    <main class="container">
+      <div class="login-card js-tilt">
+        <div class="card-content">
+          <header>
+            <h2>Bem-vindo</h2>
+            <p>Acesse seu universo digital.</p>
+          </header>
+
+          <form id="loginForm">
+            <div class="input-group">
+              <i class="ph ph-envelope-simple input-icon"></i>
+              <input type="email" id="email" required placeholder=" " autocomplete="off">
+              <label for="email">Endereço de Email</label>
+            </div>
+
+            <div class="input-group">
+              <i class="ph ph-lock-key input-icon"></i>
+              <input type="password" id="password" required placeholder=" " autocomplete="off">
+              <label for="password">Sua Senha</label>
+              <i class="ph ph-eye toggle-password" id="togglePassword"></i>
+            </div>
+
+            <div class="actions">
+              <label class="checkbox-container">
+                <input type="checkbox">
+                <span class="checkmark"></span> Lembrar-me
+              </label>
+              <a href="#" class="forgot-pass">Esqueceu?</a>
+            </div>
+
+            <button type="submit" class="btn-login">
+              <span>Entrar</span>
+              <i class="ph ph-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="social-login">
+            <p>Ou continue com</p>
+            <div class="social-icons">
+              <button class="social-btn"><i class="ph ph-google-logo"></i></button>
+              <button class="social-btn"><i class="ph ph-github-logo"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
